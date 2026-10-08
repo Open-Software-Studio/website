@@ -115,7 +115,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
   <footer>
     <div class="frow">
       <span class="wordmark">{c.brand}<span class="suffix">{c.brandSuffix}</span></span>
-      <span class="ticker">rev. 001</span>
+      <nav class="fnav">
+        <a href="/en/impressum" data-cursor="link">Imprint</a>
+        <a href="/en/datenschutz" data-cursor="link">Privacy</a>
+      </nav>
     </div>
   </footer>
 </main>
@@ -326,6 +329,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   footer { border-top: 1px solid var(--line); padding: 32px 3vw; }
   .frow { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; width: min(1560px, 100%); margin-inline: auto; }
+  .fnav { display: flex; gap: 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-dim); }
+  .fnav a { transition: color 0.3s var(--ease); }
+  .fnav a:hover { color: var(--fg); }
 
   @media (max-width: 860px) {
     .hdr nav { display: none; }
