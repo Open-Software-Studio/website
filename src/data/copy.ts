@@ -1,6 +1,6 @@
 export type Lang = "en" | "tr";
 
-export const LANGS: Lang[] = ["en", "tr"];
+export const LANGS: Lang[] = ["en"];
 
 export type Copy = {
   htmlLang: string;

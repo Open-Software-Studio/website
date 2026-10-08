@@ -17,12 +17,26 @@ export function initHeroField(canvas: HTMLCanvasElement, text: string) {
 
   const source = (text.replace(/\s+/g, " ") + "   ").repeat(24);
   let noise: string[] = [];
+  let h1s: number[] = [];   // static per-cell hashes — never change, so compute once
+  let h2s: number[] = [];
+  let drift: number[] = []; // one value per (r + c) diagonal, filled each frame
+
   const makeNoise = () => {
-    noise = Array.from({ length: cols * rows }, () => CIPHER[(Math.random() * CIPHER.length) | 0]);
+    const n = cols * rows;
+    if (noise.length !== n) noise = new Array(n);
+    for (let i = 0; i < n; i++) noise[i] = CIPHER[(Math.random() * CIPHER.length) | 0];
+  };
+  const buildHashes = () => {
+    const n = cols * rows;
+    if (h1s.length !== n) { h1s = new Array(n); h2s = new Array(n); }
+    for (let i = 0; i < n; i++) {
+      h1s[i] = ((i * 2654435761) % 1000) / 1000;
+      h2s[i] = ((i * 40503 + 12345) % 997) / 997;
+    }
   };
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     w = canvas.clientWidth;
     h = canvas.clientHeight;
     canvas.width = Math.max(1, Math.floor(w * dpr));
@@ -31,9 +45,14 @@ export function initHeroField(canvas: HTMLCanvasElement, text: string) {
     cols = Math.ceil(w / CW) + 1;
     rows = Math.ceil(h / CH) + 1;
     makeNoise();
+    buildHashes();
   }
   resize();
-  window.addEventListener("resize", resize);
+  let resizeRaf = 0;
+  window.addEventListener("resize", () => {
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; resize(); });
+  });
 
   let mx = -9999, my = -9999, tx = -9999, ty = -9999;
   window.addEventListener("pointermove", (e) => {
@@ -49,6 +68,8 @@ export function initHeroField(canvas: HTMLCanvasElement, text: string) {
   let tick = 0;
   let last = 0;
   const NUDGE = 340;   // pointer influence radius
+  const BRIGHT = "rgb(232,235,255)";
+  const DIM = "rgb(150,158,190)";
 
   function draw() {
     ctx!.clearRect(0, 0, w, h);
@@ -57,21 +78,27 @@ export function initHeroField(canvas: HTMLCanvasElement, text: string) {
 
     if (tick % 4 === 0) makeNoise();
     const t = tick / 100;
+    const tPhase = t * 0.11;
+
+    // drift depends only on the diagonal (r + c), so evaluate the sine once per
+    // diagonal instead of once per cell
+    const diag = rows + cols - 1;
+    if (drift.length !== diag) drift = new Array(diag);
+    for (let d = 0; d < diag; d++) drift[d] = Math.sin(t * 0.35 + d * 0.11) * 0.5 + 0.5;
+
+    // fillStyle / globalAlpha are only touched when the value actually changes
+    let lastFill = "";
+    let lastAlpha = -1;
 
     for (let r = 0; r < rows; r++) {
       const y = r * CH + CH / 2;
       for (let c = 0; c < cols; c++) {
         const i = r * cols + c;
         const x = c * CW;
-
-        const h1 = ((i * 2654435761) % 1000) / 1000;
-        const h2 = ((i * 40503 + 12345) % 997) / 997;
-
-        // slow diagonal drift so the field breathes instead of sitting still
-        const drift = Math.sin(t * 0.35 + (r + c) * 0.11) * 0.5 + 0.5;
+        const h1 = h1s[i], h2 = h2s[i];
 
         // brief, rare resolves
-        const phase = (t * 0.11 + h1 * 7) % 1;
+        const phase = (tPhase + h1 * 7) % 1;
         const resolving = phase < 0.03;
 
         // pointer proximity
@@ -80,21 +107,28 @@ export function initHeroField(canvas: HTMLCanvasElement, text: string) {
         const near = d2 < NUDGE * NUDGE ? 1 - Math.sqrt(d2) / NUDGE : 0;
         const glow = near * near;
 
-        let alpha = 0.032 + drift * 0.032 + glow * 0.34;
+        let alpha = 0.032 + drift[r + c] * 0.032 + glow * 0.34;
         let ch = noise[i] ?? ".";
+        let fill: string, cap: number;
 
         if (resolving) {
           ch = source[i % source.length];
           if (ch === " ") continue;
           alpha = 0.15 + h2 * 0.13 + glow * 0.34;
-          ctx!.fillStyle = `rgba(232,235,255,${Math.min(0.72, alpha)})`;
+          fill = BRIGHT; cap = 0.72;
         } else {
           if (alpha < 0.03) continue;
-          ctx!.fillStyle = `rgba(150,158,190,${Math.min(0.34, alpha)})`;
+          fill = DIM; cap = 0.34;
         }
+
+        const a = alpha > cap ? cap : alpha;
+        const q = (a * 255 | 0) / 255;   // snap to 8-bit, matches rgba() precision
+        if (fill !== lastFill) { ctx!.fillStyle = fill; lastFill = fill; }
+        if (q !== lastAlpha) { ctx!.globalAlpha = q; lastAlpha = q; }
         ctx!.fillText(ch, x, y);
       }
     }
+    ctx!.globalAlpha = 1;
   }
 
   function frame(now: number) {

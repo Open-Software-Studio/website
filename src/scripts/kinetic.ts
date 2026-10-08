@@ -183,16 +183,32 @@ function cursor() {
   document.body.appendChild(root);
 
   const pillText = root.querySelector<HTMLElement>(".cursor__pill-text")!;
+  const dot = root.querySelector<HTMLElement>(".cursor__dot")!;
   let mx = window.innerWidth / 2, my = window.innerHeight / 2;
   let rx = mx, ry = my;
   let down = false;
 
+  // the loop only runs while the cursor is catching up to the pointer, so an
+  // idle page costs nothing
+  let raf = 0;
+  const loop = () => {
+    const slow = root.dataset.state === "view" || root.dataset.state === "drag";
+    rx += (mx - rx) * (slow ? 0.13 : 0.18);
+    ry += (my - ry) * (slow ? 0.13 : 0.18);
+    root.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+    dot.style.transform = `translate3d(${mx - rx}px, ${my - ry}px, 0) scale(${down ? 0.6 : 1})`;
+    if (Math.abs(mx - rx) < 0.1 && Math.abs(my - ry) < 0.1) { raf = 0; return; }
+    raf = requestAnimationFrame(loop);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+
   window.addEventListener("pointermove", (e) => {
     mx = e.clientX; my = e.clientY;
     if (root.dataset.state === "hide") root.dataset.state = "idle";
+    kick();
   });
-  window.addEventListener("pointerdown", () => { down = true; });
-  window.addEventListener("pointerup", () => { down = false; });
+  window.addEventListener("pointerdown", () => { down = true; kick(); });
+  window.addEventListener("pointerup", () => { down = false; kick(); });
   document.addEventListener("pointerleave", () => { root.dataset.state = "hide"; });
   document.addEventListener("pointerenter", () => {
     if (root.dataset.state === "hide") root.dataset.state = "idle";
@@ -208,16 +224,6 @@ function cursor() {
       root.dataset.state = "idle";
     });
   });
-
-  const loop = () => {
-    rx += (mx - rx) * (root.dataset.state === "view" || root.dataset.state === "drag" ? 0.13 : 0.18);
-    ry += (my - ry) * (root.dataset.state === "view" || root.dataset.state === "drag" ? 0.13 : 0.18);
-    root.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-    const dot = root.querySelector<HTMLElement>(".cursor__dot")!;
-    dot.style.transform = `translate3d(${mx - rx}px, ${my - ry}px, 0) scale(${down ? 0.6 : 1})`;
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
 }
 
 /* ---------------------------------------------------------------- magnetic */
@@ -305,10 +311,12 @@ function focusLines() {
 /* ---------------------------------------------------------------- progress + clock */
 
 function progress() {
+  const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-progress]"));
   scrollSubs.push(({ scroll, limit }) => {
     const p = limit > 0 ? Math.min(1, Math.max(0, scroll / limit)) : 0;
     document.documentElement.style.setProperty("--progress", String(p));
-    document.querySelectorAll<HTMLElement>("[data-progress]").forEach((el) => {
+    if (!nodes.length) return;
+    nodes.forEach((el) => {
       const r = el.getBoundingClientRect();
       const local = Math.min(1, Math.max(0, 1 - r.top / window.innerHeight));
       el.style.setProperty("--local", String(local));

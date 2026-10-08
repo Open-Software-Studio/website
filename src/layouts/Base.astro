@@ -1,5 +1,4 @@
 ---
-import type { Lang } from "../data/copy";
 import "../styles/fonts.css";
 import "../styles/kinetic.css";
 
@@ -7,16 +6,11 @@ interface Props {
   title: string;
   description?: string;
   lang: string;
-  /** when set, renders the language switch in the bottom-right corner */
-  pair?: { lang: Lang; path: string };
   grain?: boolean;
   vignette?: boolean;
 }
 
-const { title, description, lang, pair, grain = true, vignette = true } = Astro.props;
-
-const otherLang: Lang = pair?.lang === "en" ? "tr" : "en";
-const otherHref = pair ? pair.path.replace(`/${pair.lang}`, `/${otherLang}`) : "/tr";
+const { title, description, lang, grain = true, vignette = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -39,19 +33,5 @@ const otherHref = pair ? pair.path.replace(`/${pair.lang}`, `/${otherLang}`) : "
     {vignette && <div class="vignette" aria-hidden="true"></div>}
 
     <slot />
-
-    {
-      pair && (
-        <nav class="langbar" aria-label="Language">
-          <a href={pair.lang === "en" ? pair.path : otherHref} aria-current={pair.lang === "en" ? "page" : undefined}>
-            EN
-          </a>
-          <span class="sep" />
-          <a href={pair.lang === "tr" ? pair.path : otherHref} aria-current={pair.lang === "tr" ? "page" : undefined}>
-            TR
-          </a>
-        </nav>
-      )
-    }
   </body>
 </html>

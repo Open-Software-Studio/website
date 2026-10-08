@@ -16,10 +16,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     <a href="#standard" data-cursor="link">{c.navStandard}</a>
     <a href="#work" data-cursor="link">{c.navWork}</a>
   </nav>
-  <div class="clk">
-    <span class="ticker">{c.clockLabel}</span>
-    <span class="mono" data-clock>--:--:--</span>
-  </div>
 </header>
 
 <main id="top">
@@ -119,8 +115,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   <footer>
     <div class="frow">
       <span class="wordmark">{c.brand}<span class="suffix">{c.brandSuffix}</span></span>
-      <span class="ticker">{c.footerNote}</span>
-      <span class="ticker"><span data-clock>--:--:--</span> · rev. 001</span>
+      <span class="ticker">rev. 001</span>
     </div>
   </footer>
 </main>

@@ -47,12 +47,27 @@ export function initVaultField(canvas: HTMLCanvasElement, text: string) {
 
   const source = (text + "  ·  ").repeat(40);
   let noise: string[] = [];
+  let targets: string[] = [];   // source[i % len] — static per cell
+  let jitters: number[] = [];   // static per cell
+  let marks: number[] = [];     // static per cell (40503 hash)
+
   const makeNoise = () => {
-    noise = Array.from({ length: cols * rows }, () => CIPHER[(Math.random() * CIPHER.length) | 0]);
+    const n = cols * rows;
+    if (noise.length !== n) noise = new Array(n);
+    for (let i = 0; i < n; i++) noise[i] = CIPHER[(Math.random() * CIPHER.length) | 0];
+  };
+  const buildCells = () => {
+    const n = cols * rows;
+    if (targets.length !== n) { targets = new Array(n); jitters = new Array(n); marks = new Array(n); }
+    for (let i = 0; i < n; i++) {
+      targets[i] = source[i % source.length];
+      jitters[i] = ((i * 2654435761) % 1000) / 1000;
+      marks[i] = ((i * 40503 + 12345) % 997) / 997;
+    }
   };
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     w = canvas.clientWidth;
     h = canvas.clientHeight;
     canvas.width = Math.max(1, Math.floor(w * dpr));
@@ -61,9 +76,14 @@ export function initVaultField(canvas: HTMLCanvasElement, text: string) {
     cols = Math.ceil(w / CW);
     rows = Math.ceil(h / CH);
     makeNoise();
+    buildCells();
   }
   resize();
-  window.addEventListener("resize", resize);
+  let resizeRaf = 0;
+  window.addEventListener("resize", () => {
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; resize(); });
+  });
 
   let t = 0;
   let open = true;
@@ -88,9 +108,6 @@ export function initVaultField(canvas: HTMLCanvasElement, text: string) {
     ctx!.font = `400 ${FS}px "JetBrains Mono Variable", ui-monospace, monospace`;
     ctx!.textBaseline = "middle";
 
-    // the field's own flicker — never frozen, whatever the mark is doing
-    if (t % 5 === 0) makeNoise();
-
     const reveal = open ? markReveal(t / 60) : 0;
     const bandY = ((t * SPEED) % (h + BAND * 2)) - BAND;
 
@@ -103,12 +120,11 @@ export function initVaultField(canvas: HTMLCanvasElement, text: string) {
 
       for (let c = 0; c < cols; c++) {
         const i = r * cols + c;
-        const target = source[i % source.length];
+        const target = targets[i];
         if (target === " ") continue;
         const x = c * CW;
 
-        const jitter = ((i * 2654435761) % 1000) / 1000;
-        const resolved = open && bandEase > 0.25 + jitter * 0.55;
+        const resolved = open && bandEase > 0.25 + jitters[i] * 0.55;
         if (resolved) {
           ctx!.fillStyle = `rgba(246,246,244,${0.42 + bandEase * 0.58})`;
           ctx!.fillText(target, x, y);
@@ -162,12 +178,11 @@ export function initVaultField(canvas: HTMLCanvasElement, text: string) {
 
           // each cell arrives on its own beat, so the mark assembles out of the
           // field rather than switching on as a shape
-          const h2 = ((i * 40503 + 12345) % 997) / 997;
-          const local = smooth(reveal * 1.75 - h2 * 0.75);
+          const local = smooth(reveal * 1.75 - marks[i] * 0.75);
           const markA = inside * local;
           if (markA <= 0.03) continue;
 
-          const target = source[i % source.length];
+          const target = targets[i];
           const a = 0.24 + markA * 0.68;
           ctx!.fillStyle = `rgba(240,243,255,${Math.min(0.94, a)})`;
           ctx!.fillText(target === " " ? "." : target, x, y);
@@ -176,10 +191,17 @@ export function initVaultField(canvas: HTMLCanvasElement, text: string) {
     }
   }
 
-  function frame() {
+  let lastDraw = 0;
+  function frame(now: number) {
     requestAnimationFrame(frame);
-    if (!visible) return;
-    if (!paused) t += 1;
+    if (!visible) { lastDraw = now; return; }
+    if (!paused) {
+      t += 1;
+      // the field's own flicker — never frozen, whatever the mark is doing
+      if (t % 5 === 0) makeNoise();
+    }
+    if (now - lastDraw < 33) return;   // 30fps; t still advances at the old rate
+    lastDraw = now;
     draw();
   }
   requestAnimationFrame(frame);
