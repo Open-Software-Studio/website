@@ -1,0 +1,22 @@
+---
+import Base from "../../layouts/Base.astro";
+import { copy, LANGS } from "../../data/copy";
+import type { Lang } from "../../data/copy";
+import Design from "../../designs/01.astro";
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const c = copy[lang];
+---
+
+<Base
+  title={c.metaTitle}
+  description={c.metaDescription}
+  lang={c.htmlLang}
+  pair={{ lang, path: Astro.url.pathname }}
+>
+  <Design c={c} />
+</Base>

@@ -1,0 +1,8 @@
+/* Self-hosted variable fonts. No external requests at runtime.
+   Archivo + Instrument Sans ship with a width axis (font-stretch 62%–125%),
+   Bricolage and Fraunces carry the character axes. */
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/instrument-sans/wdth.css";
+@import "@fontsource-variable/bricolage-grotesque/index.css";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
