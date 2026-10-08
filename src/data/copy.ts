@@ -30,7 +30,13 @@ export type Copy = {
   navManifesto: string;
   navStandard: string;
   navWork: string;
+  navConnect: string;
   navSource: string;
+  connectTitle: string;
+  connectLead: string;
+  pgpTitle: string;
+  pgpNote: string;
+  pgpMissing: string;
   footerNote: string;
   metaTitle: string;
   metaDescription: string;
@@ -99,7 +105,13 @@ export const copy: Record<Lang, Copy> = {
     navManifesto: "Manifesto",
     navStandard: "Standard",
     navWork: "Work",
+    navConnect: "Connect",
     navSource: "Source",
+    connectTitle: "Connect",
+    connectLead: "Follow the work, or reach us on a channel we actually run. No forms, no trackers — just people.",
+    pgpTitle: "PGP key",
+    pgpNote: "Encrypted mail welcome. Verify the fingerprint before trusting it.",
+    pgpMissing: "Public key not published yet.",
     footerNote: "No cookies. No analytics. No third-party requests.",
     metaTitle: "opensoftware.studio — software that keeps its mouth shut",
     metaDescription:
@@ -168,7 +180,13 @@ export const copy: Record<Lang, Copy> = {
     navManifesto: "Manifesto",
     navStandard: "Ölçüt",
     navWork: "İş",
+    navConnect: "İletişim",
     navSource: "Kaynak",
+    connectTitle: "İletişim",
+    connectLead: "İşi takip edin ya da bizzat işlettiğimiz bir kanaldan bize ulaşın. Form yok, izleyici yok — sadece insanlar.",
+    pgpTitle: "PGP anahtarı",
+    pgpNote: "Şifreli e-posta memnuniyetle. Parmak izini güvenmeden önce doğrulayın.",
+    pgpMissing: "Genel anahtar henüz yayınlanmadı.",
     footerNote: "Çerez yok. Analitik yok. Üçüncü taraf isteği yok.",
     metaTitle: "opensoftware.studio — susmayı bilen yazılım",
     metaDescription:

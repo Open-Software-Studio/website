@@ -4,6 +4,7 @@
 // scroll, a standard that lights up line by line, and a decryption panel for
 // Work 001. The restrained end of the six; it has to carry on emptiness alone.
 import type { Copy } from "../data/copy";
+import { channels, pgpFingerprint, pgpKeyAvailable, pgpKeyPath } from "../data/social";
 interface Props { c: Copy }
 const { c } = Astro.props;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -15,6 +16,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
     <a href="#manifesto" data-cursor="link">{c.navManifesto}</a>
     <a href="#standard" data-cursor="link">{c.navStandard}</a>
     <a href="#work" data-cursor="link">{c.navWork}</a>
+    <a href="#connect" data-cursor="link">{c.navConnect}</a>
   </nav>
 </header>
 
@@ -110,6 +112,37 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   <section class="outro">
     <p class="close" data-lines>{c.close}</p>
+  </section>
+
+  <section id="connect" class="connect">
+    <div class="std-head">
+      <p class="sec-mark" data-reveal="1"><span>{pad(4)}</span>{c.connectTitle}</p>
+      <p class="std-lead" data-reveal="1">{c.connectLead}</p>
+    </div>
+
+    <div class="connect-grid">
+      <ul class="chan" data-reveal="1">
+        {channels.map((ch) => (
+          <li>
+            <a href={ch.href} target="_blank" rel="me noopener noreferrer" data-cursor="link">
+              <span class="chan-label">{ch.label}</span>
+              <span class="chan-note">{ch.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="pgp" data-reveal="1">
+        <p class="pgp-title">{c.pgpTitle}</p>
+        <p class="pgp-fp mono">{pgpFingerprint}</p>
+        {pgpKeyAvailable ? (
+          <a class="pgp-dl" href={pgpKeyPath} download data-cursor="link">Download public key ↗</a>
+        ) : (
+          <p class="pgp-note pgp-missing">{c.pgpMissing}</p>
+        )}
+        <p class="pgp-note">{c.pgpNote}</p>
+      </div>
+    </div>
   </section>
 
   <footer>
@@ -327,6 +360,25 @@ const pad = (n: number) => String(n).padStart(2, "0");
   .outro { padding: 18vh 3vw; width: min(1560px, 100%); margin-inline: auto; }
   .close { font-family: var(--display); font-weight: 400; font-stretch: 104%; font-size: clamp(26px, 4.6vw, 68px); line-height: 1.08; letter-spacing: -0.035em; max-width: 22ch; }
 
+  .connect { padding: 14vh 3vw 12vh; width: min(1560px, 100%); margin-inline: auto; }
+  .connect-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(40px, 6vw, 90px); border-top: 1px solid var(--line); padding-top: 6vh; }
+
+  .chan li { border-bottom: 1px solid var(--line); }
+  .chan li:first-child { border-top: 1px solid var(--line); }
+  .chan a { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: clamp(16px, 2.4vh, 26px) 0; color: var(--fg-dim); transition: padding-left 0.5s var(--ease), color 0.5s var(--ease); }
+  .chan a:hover { padding-left: 18px; color: var(--fg); }
+  .chan-label { font-family: var(--display); font-weight: 500; font-stretch: 104%; font-size: clamp(22px, 2.6vw, 40px); line-height: 1; letter-spacing: -0.03em; }
+  .chan-note { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .chan a:hover .chan-note { color: var(--accent); }
+
+  .pgp { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-dim); }
+  .pgp-title { color: var(--accent); margin-bottom: 1.8vh; }
+  .pgp-fp { color: var(--fg); text-transform: none; word-break: break-all; margin-bottom: 1.8vh; }
+  .pgp-dl { display: inline-block; color: var(--fg); text-transform: none; letter-spacing: 0; border-bottom: 1px solid var(--line-2); padding-bottom: 2px; margin-bottom: 1.8vh; transition: border-color 0.3s var(--ease); }
+  .pgp-dl:hover { border-color: var(--accent); }
+  .pgp-note { line-height: 1.7; text-transform: none; letter-spacing: 0; max-width: 34ch; }
+  .pgp-missing { color: var(--fg-faint); margin-bottom: 1.2vh; }
+
   footer { border-top: 1px solid var(--line); padding: 32px 3vw; }
   .frow { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; width: min(1560px, 100%); margin-inline: auto; }
   .fnav { display: flex; gap: 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-dim); }
@@ -339,5 +391,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     .std-head { grid-template-columns: 1fr; }
     .beat-in { margin-right: 0; margin-left: 0; }
     .work-foot { grid-template-columns: 1fr; gap: 30px; }
+    .connect-grid { grid-template-columns: 1fr; gap: 40px; }
   }
 </style>
