@@ -1,8 +1,10 @@
 ---
-// TEMPLATE — English convenience translation. The German version at /datenschutz is the
-// legally authoritative one. Replace every [placeholder] before going live. The text
-// assumes the site sets NO cookies, does NO tracking and loads NO external resources
-// (self-hosted fonts only). If that changes, the text must be extended.
+// English convenience translation of /datenschutz, which is the legally
+// authoritative version. Keep both in step.
+//
+// The text assumes the site sets NO cookies, keeps NO local storage, does NO
+// tracking and loads NO external resources (self-hosted fonts only). If that
+// changes, extend this page and its German twin in the same change.
 import Legal from "../../layouts/Legal.astro";
 ---
 
@@ -15,52 +17,55 @@ import Legal from "../../layouts/Legal.astro";
   <p>
     In this privacy policy we inform you, pursuant to Art. 13 of the General Data Protection
     Regulation (GDPR), about which personal data is processed when you visit this website.
+    Effective 19 December 2026.
+  </p>
+
+  <h2>The short version</h2>
+  <p>
+    This is a static website. There are no accounts, no newsletter, no cookies, no analytics
+    and no advertising. The only personal data the site processes is what your browser sends
+    to fetch a page, what you put in an email to us, and a short-lived local firewall buffer
+    that blocks brute-force requests.
   </p>
 
   <h2>1. Controller</h2>
   <address>
-    <strong>[Full name / company]</strong><br />
-    [Street and number]<br />
-    [Postal code, city], Germany<br />
-    Email: <a href="mailto:[kontakt@opensoftware.studio]">[kontakt@opensoftware.studio]</a>
+    <strong>Open Software Studio</strong><br />
+    Germany<br />
+    Email: <a href="mailto:info@opensoftware.studio">info@opensoftware.studio</a>
   </address>
   <p>
-    Data protection officer (if appointed): [name and contact, otherwise remove this line].
+    No data protection officer is appointed; the thresholds of § 38 BDSG are not met.
   </p>
 
-  <h2>2. Hosting and server log files</h2>
+  <h2>2. Hosting and server logs</h2>
   <p>
-    This website is hosted by [name of the host], [address of the host]. The server is
-    located in [country, e.g. Germany]. When you access the website, the hosting provider or
-    our server automatically collects the information that your browser transmits and stores
-    it in so-called server log files.
-  </p>
-  <ul>
-    <li>IP address of the requesting device,</li>
-    <li>date and time of access,</li>
-    <li>page or file accessed and amount of data transferred,</li>
-    <li>browser type and version and operating system used,</li>
-    <li>referrer URL and HTTP status code.</li>
-  </ul>
-  <p>
-    <strong>Purpose:</strong> providing the website, ensuring trouble-free operation and the
-    security and stability of the system.<br />
-    <strong>Legal basis:</strong> Art. 6 (1) (f) GDPR (legitimate interest in the technically
-    correct presentation and the security of the website).<br />
-    <strong>Storage period:</strong> [e.g. 7 days]; afterwards the log files are deleted or
-    the IP address is truncated.
+    The site is hosted by <strong>Hetzner Online GmbH</strong>, Industriestr. 25, 91710
+    Gunzenhausen, Germany, in its Falkenstein data centre. Hetzner processes request data on
+    our behalf under an Art. 28 GDPR processing agreement. No data is transferred outside the
+    EU.
   </p>
   <p>
-    Where required, we have concluded a data processing agreement with the host pursuant to
-    Art. 28 GDPR.
+    The web server keeps short-lived operational logs. Client IP addresses, ports and
+    forwarding headers are filtered out of access and error logs; what remains is the host,
+    requested path, status, timing and error trace needed to run and secure the site. A
+    separate local fail2ban buffer keeps the client address for at most one hour (and at most
+    about 2 MiB on disk) so that repeated abusive requests can be blocked. It is a security
+    measure, not an analytics record, and it is deleted on that schedule.
+  </p>
+  <p>
+    The legal basis is our legitimate interest in providing a secure website
+    (Art. 6 (1) (f) GDPR). We do not merge these logs with other data or use them to identify
+    visitors.
   </p>
 
   <h2>3. Cookies, tracking and external services</h2>
   <p>
-    This website uses <strong>no cookies</strong> and <strong>no</strong> analytics or
-    marketing services. <strong>No tracking</strong> takes place. No content is loaded from
-    third-party servers; in particular, no external fonts, maps, videos or advertising
-    networks are embedded. Consent pursuant to § 25 TDDDG is therefore not required.
+    This website uses <strong>no cookies</strong> and no local storage, and runs
+    <strong>no</strong> analytics or marketing services. <strong>No tracking</strong> takes
+    place. No content is loaded from third-party servers; in particular, no external fonts,
+    maps, videos or advertising networks are embedded. Consent pursuant to § 25 TDDDG is
+    therefore not required.
   </p>
 
   <h2>4. Locally hosted fonts</h2>
@@ -69,15 +74,23 @@ import Legal from "../../layouts/Legal.astro";
     third-party servers (e.g. Google Fonts) is established when the fonts are loaded.
   </p>
 
-  <h2>5. Contacting us</h2>
+  <h2>5. Contact by email</h2>
   <p>
-    If you contact us by email, your details, including the contact data you provide, will be
-    stored for the purpose of processing the request. The legal basis is Art. 6 (1) (f) GDPR
-    (interest in responding) or Art. 6 (1) (b) GDPR where the request aims at a contract. The
-    data is deleted once it is no longer required for the purpose.
+    If you write to <a href="mailto:info@opensoftware.studio">info@opensoftware.studio</a>, we
+    receive your address, the message and anything you attach. We use it only to answer you
+    or to handle the request (Art. 6 (1) (b) or (f) GDPR) and keep it only as long as needed
+    for that purpose, a legal obligation, or the security of the project. We do not use it for
+    marketing and do not sell it.
   </p>
 
-  <h2>6. Your rights</h2>
+  <h2>6. External links</h2>
+  <p>
+    This website links to external offerings, in particular to Open Software Studio's GitHub
+    organisation and to myne.md. The respective provider's privacy policy applies to any data
+    processed there; we have no influence over it.
+  </p>
+
+  <h2>7. Your rights</h2>
   <p>With regard to the personal data concerning you, you have the following rights:</p>
   <ul>
     <li>right of access (Art. 15 GDPR),</li>
@@ -87,16 +100,16 @@ import Legal from "../../layouts/Legal.astro";
     <li>right to data portability (Art. 20 GDPR),</li>
     <li>right to object to processing (Art. 21 GDPR).</li>
   </ul>
-
-  <h2>7. Right to lodge a complaint with a supervisory authority</h2>
   <p>
-    You have the right to lodge a complaint with a data protection supervisory authority
-    about the processing of your personal data. The competent authority is the one at your
-    habitual residence or at our place of business:
-    [competent supervisory authority, e.g. the state data protection commissioner of the
-    relevant German federal state].
+    Write to <a href="mailto:info@opensoftware.studio">info@opensoftware.studio</a>. You may
+    also lodge a complaint with a supervisory authority. The competent authority is the
+    <strong>Landesbeauftragte für den Datenschutz und für das Recht auf Akteneinsicht
+    Brandenburg</strong>, Stahnsdorfer Damm 77, 14532 Kleinmachnow, Germany.
   </p>
 
   <h2>8. Currency</h2>
-  <p>This privacy policy was last updated in [month/year].</p>
+  <p>
+    This privacy policy was last updated on 19 December 2026. Earlier versions remain in the
+    public version history of the source repository.
+  </p>
 </Legal>

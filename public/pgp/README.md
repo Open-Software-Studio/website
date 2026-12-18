@@ -1,16 +1,23 @@
 # PGP public key
 
-The contact section on the site links to `opensoftware.asc` in this folder.
-Until that file exists, the page shows the fingerprint only and no download link.
+The contact section shows the PGP block only when both of these exist:
 
-## Publish your key
+1. `public/pgp/opensoftware.asc` — the ASCII-armored public key
+2. `pgpFingerprint` in `src/data/social.ts` — the full 40-character fingerprint
 
-1. Export your public key as ASCII-armored text:
+## Publish a key
+
+1. Export the public key:
 
    ```sh
-   gpg --armor --export your-key-id > public/pgp/opensoftware.asc
+   gpg --armor --export <key-id> > public/pgp/opensoftware.asc
    ```
 
-2. Set the real fingerprint in `src/data/social.ts` (`pgpFingerprint`).
+2. Put the same key's full fingerprint in `src/data/social.ts`:
 
-3. Rebuild. The download link now appears automatically.
+   ```ts
+   export const pgpFingerprint = "....";
+   ```
+
+3. Rebuild. The fingerprint and the download link appear together. Without both,
+   the Connect section renders the channels only — no placeholder text.

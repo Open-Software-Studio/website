@@ -66,48 +66,110 @@ const pad = (n: number) => String(n).padStart(2, "0");
   </section>
 
   <section id="work" class="work">
-    <div class="work-head">
-      <p class="sec-mark" data-reveal="1"><span>{pad(3)}</span>{c.workNo}</p>
-      <h2 class="wname" data-lines>{c.workName}</h2>
+    <div class="std-head work-top">
+      <p class="sec-mark" data-reveal="1"><span>{pad(3)}</span>{c.navWork}</p>
+      <p class="std-lead" data-reveal="1">{c.workLead}</p>
     </div>
 
-    <div class="case" data-reveal="1">
-      <canvas
-        id="vault-field"
-        aria-hidden="true"
-        data-text={c.workBody}
-        data-seal={c.caseSeal}
-        data-open={c.caseOpen}
-      ></canvas>
+    {c.works.map((w) => (
+      <article class="work-item">
+        <div class="work-head">
+          <p class="sec-mark work-no" data-reveal="1">
+            <span>{w.no}</span>
+            <em class:list={["wstatus", `is-${w.tone}`]}>{w.status}</em>
+          </p>
+          <h2 class:list={["wname", { "is-long": w.name.length > 10 }]} data-lines>{w.name}</h2>
+        </div>
 
-      <div class="case-chrome">
-        <button class="case-btn" type="button" id="vault-toggle" aria-pressed="true" data-cursor="link">
-          <span class="case-ico" aria-hidden="true"><i></i><i></i></span>
-          <span class="case-btntext" id="vault-toggle-text">{c.caseSeal}</span>
-        </button>
-        <span class="case-mark">{c.workNo}</span>
-      </div>
+        <div class:list={["case", `case-${w.visual}`]} data-reveal="1">
+          {w.visual === "protocol" && w.report ? (
+            <div class="report" data-report aria-hidden="true">
+              <div class="rep-head">
+                <p class="rep-kicker">{w.report.kicker}</p>
+                <p class="rep-meta">{w.report.meta}</p>
+              </div>
+              <div class="rep-body">
+                <ul class="rep-rows">
+                  {w.report.rows.map((row) => (
+                    <li class="rep-row" data-report-row>
+                      <span class="rep-n">{row.n}</span>
+                      <span class="rep-label">{row.label}</span>
+                      <span class="rep-track"><i class="rep-fill"></i></span>
+                    </li>
+                  ))}
+                </ul>
+                <aside class="ledger">
+                  <div class="led-head">
+                    <span class="led-title">{w.report.ledgerTitle}</span>
+                    <span class="led-tool">{w.report.ledgerTool}</span>
+                  </div>
+                  <ul class="led-rows">
+                    {w.report.entries.map((entry) => (
+                      <li class="led-row" data-report-entry>
+                        <span class="led-key">{entry}</span>
+                        <span class="led-check" aria-hidden="true">
+                          <svg viewBox="0 0 12 10"><path d="M1 5.2 4.4 8.6 11 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="led-flow">{w.report.flow}</p>
+                </aside>
+              </div>
+            </div>
+          ) : (
+            <canvas
+              data-field={w.visual}
+              aria-hidden="true"
+              data-text={w.body}
+              data-seal={w.seal}
+              data-open={w.open}
+            ></canvas>
+          )}
 
-      <div class="case-foot">
-        <p class="cf-name">{c.workName}</p>
-        <p class="cf-tag">{c.workTag}</p>
-      </div>
+          <div class="case-chrome">
+            {w.visual === "protocol" ? (
+              <button class="case-btn rep-run" type="button" data-report-replay data-cursor="link">
+                <span class="rep-play" aria-hidden="true"></span>
+                <span class="case-btntext">{w.report?.runLabel}</span>
+              </button>
+            ) : (
+              <button class="case-btn" type="button" aria-pressed="true" data-cursor="link">
+                <span class="case-ico" aria-hidden="true"><i></i><i></i></span>
+                <span class="case-btntext">{w.seal}</span>
+              </button>
+            )}
+            <span class="case-mark">{w.no}</span>
+          </div>
 
-      <a
-        class="case-hit"
-        href={c.ctaPrimaryHref}
-        data-cursor="view"
-        data-cursor-label={c.caseCursor}
-        aria-label={c.ctaPrimary}></a>
-    </div>
+          <div class="case-foot">
+            <p class="cf-name">{w.name}</p>
+            <p class="cf-tag">{w.tag}</p>
+          </div>
 
-    <div class="work-foot">
-      <p class="wbody" data-reveal="1">{c.workBody}</p>
-      <div class="acts" data-reveal="1">
-        <a class="btn solid" href={c.ctaPrimaryHref} data-magnetic="0.25" data-cursor="link">{c.ctaPrimary}</a>
-        <a class="btn" href={c.ctaSecondaryHref} data-magnetic="0.25" data-cursor="link">{c.ctaSecondary}</a>
-      </div>
-    </div>
+          {w.caseHref && (
+            <a
+              class="case-hit"
+              href={w.caseHref}
+              data-cursor="view"
+              data-cursor-label={w.caseCursor}
+              aria-label={w.caseCursor ?? w.ctaPrimary}></a>
+          )}
+        </div>
+
+        <div class="work-foot">
+          <p class="wbody" data-reveal="1">{w.body}</p>
+          <div class="acts" data-reveal="1">
+            {w.ctaPrimary && w.ctaPrimaryHref && (
+              <a class="btn solid" href={w.ctaPrimaryHref} data-magnetic="0.25" data-cursor="link">{w.ctaPrimary}</a>
+            )}
+            {w.ctaSecondary && w.ctaSecondaryHref && (
+              <a class="btn" href={w.ctaSecondaryHref} data-magnetic="0.25" data-cursor="link">{w.ctaSecondary}</a>
+            )}
+          </div>
+        </div>
+      </article>
+    ))}
   </section>
 
   <section class="outro">
@@ -120,7 +182,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
       <p class="std-lead" data-reveal="1">{c.connectLead}</p>
     </div>
 
-    <div class="connect-grid">
+    <div class:list={["connect-grid", { "is-single": !pgpKeyAvailable }]}>
       <ul class="chan" data-reveal="1">
         {channels.map((ch) => (
           <li>
@@ -132,16 +194,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
         ))}
       </ul>
 
-      <div class="pgp" data-reveal="1">
-        <p class="pgp-title">{c.pgpTitle}</p>
-        <p class="pgp-fp mono">{pgpFingerprint}</p>
-        {pgpKeyAvailable ? (
+      {pgpKeyAvailable && (
+        <div class="pgp" data-reveal="1">
+          <p class="pgp-title">{c.pgpTitle}</p>
+          <p class="pgp-fp mono">{pgpFingerprint}</p>
           <a class="pgp-dl" href={pgpKeyPath} download data-cursor="link">Download public key ↗</a>
-        ) : (
-          <p class="pgp-note pgp-missing">{c.pgpMissing}</p>
-        )}
-        <p class="pgp-note">{c.pgpNote}</p>
-      </div>
+          <p class="pgp-note">{c.pgpNote}</p>
+        </div>
+      )}
     </div>
   </section>
 
@@ -158,31 +218,40 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 <script>
   import { initVaultField } from "../scripts/vaultfield";
+  import { initProtocolReport } from "../scripts/protocolreport";
   import { initHeroField } from "../scripts/herofield";
 
   const heroCanvas = document.getElementById("hero-field") as HTMLCanvasElement | null;
   if (heroCanvas) initHeroField(heroCanvas, heroCanvas.dataset.text ?? "");
 
-  const canvas = document.getElementById("vault-field") as HTMLCanvasElement | null;
-  const toggle = document.getElementById("vault-toggle") as HTMLButtonElement | null;
-  const toggleText = document.getElementById("vault-toggle-text");
-
-  if (canvas) {
-    const field = initVaultField(canvas, canvas.dataset.text ?? "");
-    if (toggle && field) {
-      const seal = canvas.dataset.seal ?? "Seal";
-      const open = canvas.dataset.open ?? "Open";
-      const apply = () => {
-        toggle.setAttribute("aria-pressed", String(field.open));
-        if (toggleText) toggleText.textContent = field.open ? seal : open;
-      };
-      apply();
-      toggle.addEventListener("click", () => {
-        field.toggle();
-        apply();
-      });
+  document.querySelectorAll<HTMLElement>(".case").forEach((card) => {
+    const reportEl = card.querySelector<HTMLElement>("[data-report]");
+    if (reportEl) {
+      const report = initProtocolReport(reportEl);
+      const replay = card.querySelector<HTMLButtonElement>("[data-report-replay]");
+      if (report && replay) replay.addEventListener("click", () => report.replay());
+      return;
     }
-  }
+
+    const canvas = card.querySelector<HTMLCanvasElement>("canvas[data-field]");
+    if (!canvas) return;
+    const field = initVaultField(canvas, canvas.dataset.text ?? "");
+    const toggle = card.querySelector<HTMLButtonElement>(".case-btn");
+    const toggleText = card.querySelector<HTMLElement>(".case-btntext");
+    if (!field || !toggle) return;
+
+    const seal = canvas.dataset.seal ?? "Seal";
+    const open = canvas.dataset.open ?? "Open";
+    const apply = () => {
+      toggle.setAttribute("aria-pressed", String(field.open));
+      if (toggleText) toggleText.textContent = field.open ? seal : open;
+    };
+    apply();
+    toggle.addEventListener("click", () => {
+      field.toggle();
+      apply();
+    });
+  });
 </script>
 
 <style>
@@ -294,8 +363,21 @@ const pad = (n: number) => String(n).padStart(2, "0");
   .std-list .t { font-family: var(--display); font-weight: 400; font-stretch: 100%; font-size: clamp(20px, 2.6vw, 40px); line-height: 1.16; letter-spacing: -0.028em; }
 
   .work { padding: 14vh 3vw 10vh; width: min(1560px, 100%); margin-inline: auto; }
+  .work-top { margin-bottom: 9vh; }
+  .work-item + .work-item { margin-top: 14vh; padding-top: 12vh; border-top: 1px solid var(--line); }
   .work-head { margin-bottom: 7vh; }
+  .wstatus {
+    font-style: normal; display: inline-flex; align-items: center; gap: 8px;
+    letter-spacing: 0.18em; color: var(--fg-dim);
+  }
+  .wstatus::before {
+    content: ""; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--fg-faint);
+  }
+  .wstatus.is-live::before { background: var(--accent); }
+  .wstatus.is-wip::before { background: var(--accent-2); }
   .wname { font-family: var(--display); font-weight: 500; font-stretch: 112%; font-size: clamp(64px, 17vw, 300px); line-height: 0.82; letter-spacing: -0.05em; }
+  .wname.is-long { font-size: clamp(40px, 8.4vw, 150px); line-height: 0.94; letter-spacing: -0.042em; max-width: 15ch; text-wrap: balance; }
   .case {
     position: relative;
     border: 1px solid var(--line-2);
@@ -353,6 +435,86 @@ const pad = (n: number) => String(n).padStart(2, "0");
     color: var(--fg-dim); margin-top: 8px;
   }
 
+  /* Work 002 — the transparency report assembles itself */
+  .report {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; flex-direction: column;
+    padding: 88px clamp(26px, 4vw, 58px) 128px;
+  }
+  .rep-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap;
+    padding-bottom: 16px; border-bottom: 1px solid var(--line);
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+  .rep-kicker { color: var(--accent); }
+  .rep-meta { color: var(--fg-faint); }
+  .rep-body {
+    flex: 1; min-height: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(28px, 5vw, 80px); align-items: center;
+    padding-top: clamp(14px, 2.4vh, 26px);
+  }
+  .rep-rows { min-width: 0; }
+  .rep-row {
+    position: relative;
+    display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: baseline;
+    padding: clamp(8px, 1.25vh, 12px) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rep-row:first-child { border-top: 1px solid var(--line); }
+  .rep-n {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+    color: var(--fg-faint); transition: color 0.5s var(--ease);
+  }
+  .rep-row.is-on .rep-n { color: var(--accent); }
+  .rep-label {
+    font-family: var(--display); font-weight: 400; font-stretch: 102%;
+    font-size: clamp(16px, 1.75vw, 24px); line-height: 1.15; letter-spacing: -0.024em;
+    color: var(--fg-faint); transition: color 0.6s var(--ease);
+  }
+  .rep-row.is-on .rep-label { color: var(--fg); }
+  .rep-track { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; overflow: hidden; }
+  .rep-fill {
+    display: block; height: 100%; background: var(--accent);
+    transform-origin: 0 50%; transform: scaleX(var(--fill, 0));
+  }
+  .ledger { width: clamp(210px, 19vw, 260px); font-family: var(--mono); }
+  .led-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .led-title { color: var(--fg-dim); }
+  .led-tool { color: var(--accent); }
+  .led-rows { border-bottom: 1px solid var(--line); }
+  .led-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 7px 0; border-bottom: 1px solid rgb(27 27 32 / 0.55);
+    color: var(--fg-faint);
+    transition: color 0.5s var(--ease);
+  }
+  .led-row:last-child { border-bottom: 0; }
+  .led-row.is-on { color: var(--fg); }
+  .led-key { font-size: 11.5px; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .led-check { flex: none; width: 12px; height: 10px; color: var(--accent); }
+  .led-check svg { display: block; width: 100%; height: 100%; }
+  .led-check path {
+    stroke-dasharray: 18; stroke-dashoffset: 18;
+    transition: stroke-dashoffset 0.5s var(--ease);
+  }
+  .led-row.is-on .led-check path { stroke-dashoffset: 0; }
+  .led-flow {
+    margin-top: 12px; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+  .rep-play {
+    display: inline-block; width: 0; height: 0;
+    border-left: 8px solid currentColor;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+  }
+
   .work-foot { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 60px; align-items: start; }
   .wbody { font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; color: var(--fg-dim); max-width: 54ch; }
   .acts { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -362,6 +524,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   .connect { padding: 14vh 3vw 12vh; width: min(1560px, 100%); margin-inline: auto; }
   .connect-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(40px, 6vw, 90px); border-top: 1px solid var(--line); padding-top: 6vh; }
+  .connect-grid.is-single { grid-template-columns: minmax(0, 1fr); }
 
   .chan li { border-bottom: 1px solid var(--line); }
   .chan li:first-child { border-top: 1px solid var(--line); }
@@ -392,5 +555,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
     .beat-in { margin-right: 0; margin-left: 0; }
     .work-foot { grid-template-columns: 1fr; gap: 30px; }
     .connect-grid { grid-template-columns: 1fr; gap: 40px; }
+    .report { padding: 78px 22px 118px; }
+    .rep-body { grid-template-columns: 1fr; }
+    .ledger { display: none; }
   }
 </style>

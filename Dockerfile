@@ -15,9 +15,13 @@ COPY . .
 RUN pnpm build
 
 # ---- runtime stage -------------------------------------------------------
-# Scratch image containing nothing but the ~3.5 MB static-web-server binary.
-# No shell, no libc, no package manager.
+# Static-web-server only: no shell, no Node toolchain, no package manager from
+# the build stage in the final image.
 FROM joseluisq/static-web-server:2
+
+LABEL org.opencontainers.image.source="https://github.com/Open-Software-Studio/website" \
+      org.opencontainers.image.title="opensoftware.studio" \
+      org.opencontainers.image.description="opensoftware.studio — the Open Software Studio website"
 
 ENV SERVER_ROOT=/public \
     SERVER_PORT=80 \

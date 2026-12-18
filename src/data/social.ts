@@ -1,7 +1,6 @@
 // Contact / community channels and PGP key.
-// Fill in the real handles below — everything here is rendered as plain links,
-// so no third-party embed, no tracking, nothing that would contradict the
-// privacy policy.
+// Everything here is rendered as plain links: no third-party embed, no
+// tracking, nothing that would contradict the privacy policy.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -14,13 +13,14 @@ export interface Channel {
 
 export const channels: Channel[] = [
   { label: "GitHub", href: "https://github.com/Open-Software-Studio", note: "source & issues" },
-  { label: "Mastodon", href: "https://[instance]/@[handle]", note: "[@handle]" },
-  { label: "Matrix", href: "https://matrix.to/#/#[room]:[server]", note: "[#room]" },
+  { label: "Email", href: "mailto:info@opensoftware.studio", note: "info@opensoftware.studio" },
 ];
 
-export const pgpFingerprint = "[PGP fingerprint]";
+// The PGP block only renders once a real key and fingerprint exist: export the
+// public key to public/pgp/opensoftware.asc and set pgpFingerprint to the full
+// 40-character fingerprint. Until then the Connect section shows the channels alone.
+export const pgpFingerprint = "";
 export const pgpKeyPath = "/pgp/opensoftware.asc";
 
-// The "download key" link only renders once the exported key actually exists,
-// so we never ship a broken link.
-export const pgpKeyAvailable = existsSync(join(process.cwd(), "public", "pgp", "opensoftware.asc"));
+export const pgpKeyAvailable =
+  pgpFingerprint !== "" && existsSync(join(process.cwd(), "public", "pgp", "opensoftware.asc"));

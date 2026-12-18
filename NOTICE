@@ -1,0 +1,44 @@
+Third-party notices — opensoftware.studio
+=========================================
+
+The shipped artefact is the static site in `dist/` (`pnpm build`), served at
+opensoftware.studio. No framework runtime ships: Astro only emits its hydration
+runtime for components that ask for it, and this site has no `client:*`
+directives, so the scripts the built site serves are the ones this repository
+authors.
+
+
+Bundled webfonts — SIL Open Font License 1.1
+--------------------------------------------
+
+  Archivo          ·  The Archivo Project Authors  (https://github.com/Omnibus-Type/Archivo)
+  Instrument Sans  ·  The Instrument Sans Project Authors  (https://github.com/Instrument/instrument-sans)
+  Fraunces         ·  The Fraunces Project Authors  (https://github.com/undercasetype/Fraunces)
+  JetBrains Mono   ·  The JetBrains Mono Project Authors  (https://github.com/JetBrains/JetBrainsMono)
+
+All four are licensed under the SIL Open Font License 1.1 and are served from
+this origin rather than from a font CDN. The copyright notices and full OFL
+text ship with the site at `public/fonts/OFL.txt` → `/fonts/OFL.txt`.
+
+
+Build-time only, not redistributed
+----------------------------------
+
+  astro, lenis
+        Site generation and smooth scrolling. None of their runtime code is
+        shipped; the built scripts are authored in `src/scripts/`.
+  @fontsource-variable/*
+        Build-time font packages; what reaches the browser is the font files
+        whose licence is the OFL text above, and generated CSS.
+  typescript, @types/*
+        Type-checking at author time.
+
+
+Trademarks
+----------
+
+"Archivo", "Instrument Sans", "Fraunces" and "JetBrains Mono" are the names of
+their respective typefaces. They are used here to identify the fonts served.
+This site is not affiliated with, endorsed by, or sponsored by those projects.
+The opensoftware.studio Marks are covered separately by TRADEMARK.md and are
+not under the MIT licence this repository's code carries.

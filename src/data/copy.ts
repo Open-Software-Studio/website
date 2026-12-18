@@ -2,6 +2,40 @@ export type Lang = "en" | "tr";
 
 export const LANGS: Lang[] = ["en"];
 
+export type ReportCopy = {
+  kicker: string;
+  meta: string;
+  ledgerTitle: string;
+  ledgerTool: string;
+  flow: string;
+  runLabel: string;
+  rows: { n: string; label: string }[];
+  entries: string[];
+};
+
+export type Work = {
+  no: string;
+  name: string;
+  status: string;
+  tone: "live" | "wip";
+  tag: string;
+  body: string;
+  /** which visual engine draws the case */
+  visual: "vault" | "protocol";
+  /** labels for the case toggle on the vault canvas: open / closed */
+  seal?: string;
+  open?: string;
+  /** makes the whole case card a link when set */
+  caseHref?: string;
+  caseCursor?: string;
+  ctaPrimary?: string;
+  ctaPrimaryHref?: string;
+  ctaSecondary?: string;
+  ctaSecondaryHref?: string;
+  /** data behind the protocol report visual */
+  report?: ReportCopy;
+};
+
 export type Copy = {
   htmlLang: string;
   brand: string;
@@ -15,17 +49,8 @@ export type Copy = {
   standardTitle: string;
   standardLead: string;
   standard: string[];
-  workNo: string;
-  workName: string;
-  workTag: string;
-  workBody: string;
-  ctaPrimary: string;
-  ctaPrimaryHref: string;
-  ctaSecondary: string;
-  ctaSecondaryHref: string;
-  caseCursor: string;
-  caseSeal: string;
-  caseOpen: string;
+  workLead: string;
+  works: Work[];
   close: string;
   navManifesto: string;
   navStandard: string;
@@ -56,15 +81,15 @@ export const copy: Record<Lang, Copy> = {
     manifesto: [
       {
         title: "Privacy is not a feature we sell. It is the thing itself.",
-        body: "There is no premium tier where the encryption gets better. No telemetry waiting for you to find the switch. No account we ask you to make so we can count you. The vault is encrypted because that is what a vault is.",
+        body: "There is no premium tier where privacy gets better. No telemetry switch waiting in the settings. No account we ask you to make so we can count you. Whether a work is an app, a protocol or a model, privacy is the baseline, not an upgrade.",
       },
       {
-        title: "We say what our software cannot do as loudly as what it can.",
-        body: "If losing your password means losing your notes, you hear it before you type the first one — not in a help article afterwards. A studio that is honest only about its strengths is selling something.",
+        title: "We say what our work cannot do as loudly as what it can.",
+        body: "Every work states its limits before you rely on it — what it does not protect, what it cannot recover, what it cannot prove. A studio that is honest only about its strengths is selling something.",
       },
       {
         title: "Every work here is built so that leaving is easy.",
-        body: "Your files are yours, in a format you already read. The server is something you can run yourself. Stop trusting us and self-host. Stop using us and walk away with everything.",
+        body: "Your data stays in formats you can read without us. What can be self-hosted runs on your own machine. Specifications and code are public, so anyone can fork them. Stop trusting us and walk away with everything.",
       },
       {
         title: "We take no venture capital, and we are not building toward a sale.",
@@ -79,29 +104,77 @@ export const copy: Record<Lang, Copy> = {
     standardLead:
       "Every work in this studio is held to the same list. It is not a roadmap; it is a filter.",
     standard: [
-      "Open source end to end — client, server, protocol, build pipeline. There is no better build behind a door.",
+      "Open source end to end — code, specification, build pipeline. There is no better version behind a door.",
       "No telemetry. Not in any build, not ever, not even in aggregate.",
-      "Nothing leaves your device unless you named where it goes.",
-      "No proprietary format. Your files stay readable without us.",
-      "Self-hostable, or it does not ship.",
-      "No email at signup. No email recovery.",
-      "No payment for what already runs on your own machine.",
+      "No hidden collection. Nothing leaves your device unless you chose to send it.",
+      "No lock-in. Files stay in formats anyone can read; standards stay open to implement.",
+      "Self-hostable or offline-capable, or it does not ship.",
+      "No identity gate. Use the work without an account or an email address.",
+      "No toll on what runs on your own machine. Paid work is a service you ask for, never access to what you already have.",
       "No venture capital. No acquisition as an exit.",
+      "Claims come with evidence — a source, a record or a measurement — or we do not make them.",
     ],
-    workNo: "Work 001",
-    workName: "myne",
-    workTag: "Encrypted markdown notes. The first work in the studio.",
-    workBody:
-      "The only open-source notes app where your files stay plain markdown after decryption, where backlinks and graph are first-class, where signup takes no email, and where the same code runs on our sync or on your own server.",
-    ctaPrimary: "Download myne",
-    ctaPrimaryHref: "https://myne.md/download",
-    ctaSecondary: "Read the source",
-    ctaSecondaryHref: "https://github.com/myne-md",
-    caseCursor: "Open myne",
-    caseSeal: "Seal",
-    caseOpen: "Open",
+    workLead: "One is out. One is being built in the open.",
+    works: [
+      {
+        no: "Work 001",
+        name: "myne",
+        status: "Source available",
+        tone: "live",
+        tag: "Encrypted markdown notes. The first work in the studio.",
+        body: "An open-source notes app where your files stay plain markdown after decryption, where backlinks and graph are first-class, where signup takes no email, and where sync is a server you run yourself.",
+        visual: "vault",
+        seal: "Seal",
+        open: "Open",
+        caseHref: "https://myne.md",
+        caseCursor: "Open myne.md",
+        ctaPrimary: "Build from source",
+        ctaPrimaryHref: "https://github.com/myne-md/myne",
+        ctaSecondary: "Visit myne.md",
+        ctaSecondaryHref: "https://myne.md",
+      },
+      {
+        no: "Work 002",
+        name: "Open Training Protocol",
+        status: "In progress",
+        tone: "wip",
+        tag: "An open standard for training transparency. v0.1 draft.",
+        body: "OTP records what a training run took — data sources and licences, human labour, compute and environmental cost, evaluations, release, governance — as machine-readable manifests, and turns them into an auditable transparency report. An open specification, a reference pipeline, and a small reference model trained through it end to end.",
+        visual: "protocol",
+        ctaPrimary: "Follow the work",
+        ctaPrimaryHref: "https://github.com/Open-Software-Studio",
+        report: {
+          kicker: "Transparency report",
+          meta: "OTP v0.1 · Draft",
+          ledgerTitle: "Evidence ledger",
+          ledgerTool: "ttp validate",
+          flow: "manifests → evidence → report",
+          runLabel: "Run report",
+          rows: [
+            { n: "01", label: "Data sources & licences" },
+            { n: "02", label: "Human labour" },
+            { n: "03", label: "Compute & environment" },
+            { n: "04", label: "Model & evaluation" },
+            { n: "05", label: "Release & policy" },
+            { n: "06", label: "Governance" },
+            { n: "07", label: "Annexes & mappings" },
+          ],
+          entries: [
+            "data.sources",
+            "data.licences",
+            "labour.hours",
+            "compute.gpu_hours",
+            "energy.kwh",
+            "carbon.kgco2e",
+            "eval.benchmarks",
+            "release.channels",
+            "governance.oversight",
+          ],
+        },
+      },
+    ],
     close:
-      "Work 001 is out. The rest are being built to the same standard — and if we ever break it, the source is public and you will be able to say so.",
+      "Work 001 is public. Work 002 is on its way to the same standard — and if we ever break it, the source is public and you will be able to say so.",
     navManifesto: "Manifesto",
     navStandard: "Standard",
     navWork: "Work",
@@ -115,7 +188,7 @@ export const copy: Record<Lang, Copy> = {
     footerNote: "No cookies. No analytics. No third-party requests.",
     metaTitle: "opensoftware.studio — software that keeps its mouth shut",
     metaDescription:
-      "A studio for software that is open in the light and private by default. Work 001: myne, encrypted markdown notes.",
+      "A studio for software that is open in the light and private by default. Work 001: myne, encrypted markdown notes. Work 002: Open Training Protocol, in progress.",
   },
 
   tr: {
@@ -131,15 +204,15 @@ export const copy: Record<Lang, Copy> = {
     manifesto: [
       {
         title: "Gizlilik sattığımız bir özellik değil. Şeyin kendisi.",
-        body: "Şifrelemenin daha iyi olduğu bir üst paket yok. Siz ayarı bulana kadar bekleyen bir telemetri yok. Sizi sayabilmek için açmanızı istediğimiz bir hesap yok. Kasa şifreli, çünkü kasa dediğin şey budur.",
+        body: "Şifrelemenin daha iyi olduğu bir üst paket yok. Ayarlarda bekleyen bir telemetri anahtarı yok. Sizi sayabilmek için açmanızı istediğimiz bir hesap yok. İster uygulama, ister protokol, ister model olsun, gizlilik bir yükseltme değil; başlangıç noktasıdır.",
       },
       {
-        title: "Yazılımımızın yapamadıklarını, yapabildikleri kadar yüksek sesle söylüyoruz.",
-        body: "Şifrenizi kaybetmek notlarınızı kaybetmek anlamına geliyorsa, bunu ilk harfi yazmadan duyuyorsunuz — sonradan bir yardım sayfasında değil. Yalnızca güçlü yanları konusunda dürüst olan bir stüdyo, bir şey satıyordur.",
+        title: "İşimizin yapamadıklarını, yapabildikleri kadar yüksek sesle söylüyoruz.",
+        body: "Her iş, ona güvenmeden önce sınırlarını söyler — neyi korumadığını, neyi kurtaramadığını, neyi kanıtlayamadığını. Yalnızca güçlü yanları konusunda dürüst olan bir stüdyo, bir şey satıyordur.",
       },
       {
         title: "Buradaki her iş, gitmeyi kolaylaştırmak için kuruluyor.",
-        body: "Dosyalarınız sizin; zaten okuduğunuz bir biçimde. Sunucu, kendinizin çalıştırabileceği bir şey. Bize güvenmeyi bırakın, kendi sunucunuza kurun. Kullanmayı bırakın, her şeyi alıp gidin.",
+        body: "Verileriniz biz olmadan da okuyabileceğiniz biçimlerde kalır. Kendi sunucunuzda çalışabilen şey kendi makinenizde çalışır. Şartnameler ve kaynak kod açıktır; herkes çatallayabilir. Bize güvenmeyi bırakın, her şeyi alıp gidin.",
       },
       {
         title: "Risk sermayesi almıyoruz ve bir satışa doğru çalışmıyoruz.",
@@ -154,29 +227,77 @@ export const copy: Record<Lang, Copy> = {
     standardLead:
       "Bu stüdyodaki her iş aynı listeye tabi. Bu bir yol haritası değil; bir filtre.",
     standard: [
-      "Baştan sona açık kaynak — istemci, sunucu, protokol, derleme hattı. Kapının arkasında daha iyi bir sürüm yok.",
+      "Baştan sona açık kaynak — kod, şartname, derleme hattı. Kapının arkasında daha iyi bir sürüm yok.",
       "Telemetri yok. Hiçbir sürümde, hiçbir zaman, toplu halde bile.",
-      "Nereye gittiğini siz söylemedikçe cihazınızdan hiçbir şey çıkmaz.",
-      "Kapalı biçim yok. Dosyalarınız biz olmadan da okunur kalır.",
-      "Kendi sunucunuzda çalıştırılamıyorsa yayınlanmaz.",
-      "Kayıtta e-posta yok. E-postayla kurtarma yok.",
-      "Kendi makinenizde çalışan şey için ödeme yok.",
+      "Gizli toplama yok. Siz göndermeyi seçmedikçe cihazınızdan hiçbir şey çıkmaz.",
+      "Kilitlenme yok. Dosyalar herkesin okuyabileceği biçimlerde kalır; standartlar herkesin uygulayabileceği şekilde açık kalır.",
+      "Kendi başına çalışır. Kendi sunucunuzda ya da çevrimdışı çalışamıyorsa yayınlanmaz.",
+      "Kimlik kapısı yok. İşi hesap açmadan ya da e-posta vermeden kullanabilirsiniz.",
+      "Kendi makinenizde çalışan şeye geçiş ücreti yok. Ücretli iş, istediğiniz bir hizmettir; zaten sahip olduğunuz erişimin bedeli değil.",
       "Risk sermayesi yok. Çıkış olarak satın alınma yok.",
+      "İddialar kanıtla gelir — bir kaynak, bir kayıt ya da bir ölçüm — yoksa o iddiayı kurmayız.",
     ],
-    workNo: "İş 001",
-    workName: "myne",
-    workTag: "Şifreli markdown notlar. Stüdyonun ilk işi.",
-    workBody:
-      "Çözüldükten sonra dosyalarınızın düz markdown olarak kaldığı, geri bağlantıların ve grafiğin birinci sınıf olduğu, kaydın e-posta istemediği ve aynı kodun bizim eşitleme sunucumuzda ya da kendi sunucunuzda çalıştığı tek açık kaynak not uygulaması.",
-    ctaPrimary: "myne'i indir",
-    ctaPrimaryHref: "https://myne.md/download",
-    ctaSecondary: "Kaynak kodu oku",
-    ctaSecondaryHref: "https://github.com/myne-md",
-    caseCursor: "myne'i aç",
-    caseSeal: "Mühürle",
-    caseOpen: "Aç",
+    workLead: "Biri yayında. Biri açıkta geliştiriliyor.",
+    works: [
+      {
+        no: "İş 001",
+        name: "myne",
+        status: "Kaynak açık",
+        tone: "live",
+        tag: "Şifreli markdown notlar. Stüdyonun ilk işi.",
+        body: "Çözüldükten sonra dosyalarınızın düz markdown olarak kaldığı, geri bağlantıların ve grafiğin birinci sınıf olduğu, kaydın e-posta istemediği ve eşitlemenin kendi çalıştırdığınız bir sunucu olduğu açık kaynak not uygulaması.",
+        visual: "vault",
+        seal: "Mühürle",
+        open: "Aç",
+        caseHref: "https://myne.md",
+        caseCursor: "myne.md'yi aç",
+        ctaPrimary: "Kaynaktan derle",
+        ctaPrimaryHref: "https://github.com/myne-md/myne",
+        ctaSecondary: "myne.md'yi ziyaret et",
+        ctaSecondaryHref: "https://myne.md",
+      },
+      {
+        no: "İş 002",
+        name: "Open Training Protocol",
+        status: "Yapım aşamasında",
+        tone: "wip",
+        tag: "Eğitim şeffaflığı için açık bir standart. Taslak v0.1.",
+        body: "OTP, bir eğitim çalışmasının neye mal olduğunu — veri kaynakları ve lisansları, insan emeği, hesaplama ve çevresel maliyet, değerlendirmeler, yayın ve yönetişim — makine okunur manifestler olarak kaydeder ve bunları denetlenebilir bir şeffaflık raporuna dönüştürür. Açık bir şartname, bir referans boru hattı ve bununla uçtan uca eğitilmiş küçük bir referans model.",
+        visual: "protocol",
+        ctaPrimary: "İşi takip et",
+        ctaPrimaryHref: "https://github.com/Open-Software-Studio",
+        report: {
+          kicker: "Şeffaflık raporu",
+          meta: "OTP v0.1 · Taslak",
+          ledgerTitle: "Kanıt kütüğü",
+          ledgerTool: "ttp validate",
+          flow: "manifest → kanıt → rapor",
+          runLabel: "Raporu çalıştır",
+          rows: [
+            { n: "01", label: "Veri kaynakları ve lisanslar" },
+            { n: "02", label: "İnsan emeği" },
+            { n: "03", label: "Hesaplama ve çevre" },
+            { n: "04", label: "Model ve değerlendirme" },
+            { n: "05", label: "Yayın ve politika" },
+            { n: "06", label: "Yönetişim" },
+            { n: "07", label: "Ekler ve eşlemeler" },
+          ],
+          entries: [
+            "data.sources",
+            "data.licences",
+            "labour.hours",
+            "compute.gpu_hours",
+            "energy.kwh",
+            "carbon.kgco2e",
+            "eval.benchmarks",
+            "release.channels",
+            "governance.oversight",
+          ],
+        },
+      },
+    ],
     close:
-      "İş 001 yayında. Kalanlar aynı ölçütle geliştiriliyor — ve bu ölçütü bir gün bozarsak kaynak açık, bunu söyleyebilirsiniz.",
+      "İş 001 herkese açık. İş 002 aynı ölçüte doğru ilerliyor — ve bu ölçütü bir gün bozarsak kaynak açık, bunu söyleyebilirsiniz.",
     navManifesto: "Manifesto",
     navStandard: "Ölçüt",
     navWork: "İş",
@@ -190,6 +311,6 @@ export const copy: Record<Lang, Copy> = {
     footerNote: "Çerez yok. Analitik yok. Üçüncü taraf isteği yok.",
     metaTitle: "opensoftware.studio — susmayı bilen yazılım",
     metaDescription:
-      "Işıkta açık, varsayılan olarak mahrem yazılımlar için bir stüdyo. İş 001: myne, şifreli markdown notlar.",
+      "Işıkta açık, varsayılan olarak mahrem yazılımlar için bir stüdyo. İş 001: myne, şifreli markdown notlar. İş 002: Open Training Protocol, yapım aşamasında.",
   },
 };

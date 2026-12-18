@@ -1,7 +1,7 @@
 ---
-// TEMPLATE — Anbieterkennzeichnung nach § 5 DDG.
-// Alle [Platzhalter] vor dem Livegang durch echte Angaben ersetzen.
-// Keine Rechtsberatung: im Zweifel anwaltlich prüfen lassen.
+// Impressum — Anbieterkennzeichnung nach § 5 DDG.
+// German is the legally authoritative version; en/impressum.astro is a
+// convenience translation. Keep both in step.
 import Legal from "../layouts/Legal.astro";
 ---
 
@@ -15,37 +15,44 @@ import Legal from "../layouts/Legal.astro";
 
   <h2>Diensteanbieter</h2>
   <address>
-    <strong>[Vollständiger Name bzw. Firma]</strong><br />
-    [Rechtsform, z. B. Einzelunternehmen / GbR / GmbH]<br />
-    [Straße und Hausnummer]<br />
-    [PLZ Ort]<br />
-    Deutschland
+    <strong>Open Software Studio</strong><br />
+    Deutschland<br />
+    E-Mail: <a href="mailto:info@opensoftware.studio">info@opensoftware.studio</a>
   </address>
 
   <h2>Kontakt</h2>
   <p>
-    E-Mail: <a href="mailto:[kontakt@opensoftware.studio]">[kontakt@opensoftware.studio]</a><br />
-    Telefon: [optional, z. B. +49 ...]<br />
+    E-Mail: <a href="mailto:info@opensoftware.studio">info@opensoftware.studio</a><br />
     Web: <a href="https://opensoftware.studio">opensoftware.studio</a>
   </p>
-
-  <h2>Vertretung &amp; Register</h2>
   <p>
-    Vertretungsberechtigt: [Name der vertretungsberechtigten Person]<br />
-    Registergericht: [Amtsgericht] · Registernummer: [HRB / ...]<br />
-    Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [DE...]
-  </p>
-  <p>
-    <em>
-      Nicht zutreffende Zeilen (z. B. Registereintrag oder USt-IdNr., falls nicht vorhanden)
-      bitte entfernen.
-    </em>
+    Eine Telefonnummer wird nicht vorgehalten; die Erreichbarkeit ist über die genannte
+    E-Mail-Adresse sichergestellt, die von einem Menschen gelesen wird.
   </p>
 
-  <h2>Verantwortlich für den Inhalt</h2>
+  <h2>Verantwortlich für redaktionelle Inhalte</h2>
   <p>
-    Verantwortlich im Sinne des § 18 Abs. 2 Medienstaatsvertrag (MStV):<br />
-    [Name], [Anschrift wie oben]
+    Verantwortlich im Sinne des § 18 Abs. 2 Medienstaatsvertrag (MStV) für die redaktionellen
+    Inhalte dieser Website ist der Betreiber von Open Software Studio (Kontakt siehe oben).
+  </p>
+
+  <h2>Umsatzsteuer</h2>
+  <p>
+    Eine Umsatzsteuer-Identifikationsnummer besteht derzeit nicht. Über diese Website werden
+    keine Zahlungen entgegengenommen.
+  </p>
+
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>
+    Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer
+    Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).
+  </p>
+
+  <h2>Aufsichtsbehörde für den Datenschutz</h2>
+  <p>
+    Die Landesbeauftragte für den Datenschutz und für das Recht auf Akteneinsicht Brandenburg,
+    Stahnsdorfer Damm 77, 14532 Kleinmachnow. Was verarbeitet wird, steht in der
+    <a href="/datenschutz">Datenschutzerklärung</a>.
   </p>
 
   <h2>Haftung für Inhalte</h2>
@@ -66,11 +73,12 @@ import Legal from "../layouts/Legal.astro";
     Rechtsverstöße überprüft.
   </p>
 
-  <h2>Urheberrecht</h2>
+  <h2>Urheberrecht und Lizenzen</h2>
   <p>
-    Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen
-    dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art
-    der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen
-    Zustimmung des jeweiligen Autors bzw. Erstellers.
+    Soweit nicht anders angegeben, steht der Quellcode dieser Website unter der MIT-Lizenz und
+    die Texte unter der Lizenz CC-BY-4.0. Die Einzelheiten und die davon ausgenommenen
+    Gestaltungs- und Markenelemente stehen in der Datei <code>LICENSING.md</code> im
+    Quell-Repository der Website. Die Marke opensoftware.studio und die Gestaltung der Seite
+    sind von diesen Lizenzen nicht umfasst.
   </p>
 </Legal>
