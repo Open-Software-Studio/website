@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://opensoftware.studio/</loc></url>
-  <url><loc>https://opensoftware.studio/en</loc></url>
-  <url><loc>https://opensoftware.studio/impressum</loc></url>
-  <url><loc>https://opensoftware.studio/datenschutz</loc></url>
-  <url><loc>https://opensoftware.studio/en/impressum</loc></url>
-  <url><loc>https://opensoftware.studio/en/datenschutz</loc></url>
+  <url><loc>https://opensoftware.studio/en/</loc></url>
+  <url><loc>https://opensoftware.studio/impressum/</loc></url>
+  <url><loc>https://opensoftware.studio/datenschutz/</loc></url>
+  <url><loc>https://opensoftware.studio/en/impressum/</loc></url>
+  <url><loc>https://opensoftware.studio/en/datenschutz/</loc></url>
 </urlset>

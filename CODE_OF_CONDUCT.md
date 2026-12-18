@@ -45,10 +45,10 @@ them, and will explain the reason when they do. Responses escalate with the
 behaviour: a private word, then a warning, then a temporary block, then a
 permanent one.
 
-Report a concern by opening a confidential issue on this repository or by
-writing to [info@opensoftware.studio](mailto:info@opensoftware.studio).
-Reports are handled privately, and a maintainer who is the subject of a report
-will not participate in handling it.
+Report a concern by writing to
+[info@opensoftware.studio](mailto:info@opensoftware.studio). Reports are handled
+privately, and a maintainer who is the subject of a report will not participate
+in handling it.
 
 ## Attribution
 
