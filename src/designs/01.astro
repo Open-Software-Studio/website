@@ -68,26 +68,17 @@ const pad = (n: number) => String(n).padStart(2, "0");
   <section id="work" class="work">
     <div class="std-head work-top">
       <p class="sec-mark" data-reveal="1"><span>{pad(3)}</span>{c.navWork}</p>
-      <p class="std-lead" data-reveal="1">{c.workLead}</p>
     </div>
 
     {c.works.map((w) => (
       <article class="work-item">
         <div class="work-head">
-          <p class="sec-mark work-no" data-reveal="1">
-            <span>{w.no}</span>
-            <em class:list={["wstatus", `is-${w.tone}`]}>{w.status}</em>
-          </p>
           <h2 class:list={["wname", { "is-long": w.name.length > 10 }]} data-lines>{w.name}</h2>
         </div>
 
         <div class:list={["case", `case-${w.visual}`]} data-reveal="1">
           {w.visual === "protocol" && w.report ? (
             <div class="report" data-report aria-hidden="true">
-              <div class="rep-head">
-                <p class="rep-kicker">{w.report.kicker}</p>
-                <p class="rep-meta">{w.report.meta}</p>
-              </div>
               <div class="rep-body">
                 <ul class="rep-rows">
                   {w.report.rows.map((row) => (
@@ -98,23 +89,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
                     </li>
                   ))}
                 </ul>
-                <aside class="ledger">
-                  <div class="led-head">
-                    <span class="led-title">{w.report.ledgerTitle}</span>
-                    <span class="led-tool">{w.report.ledgerTool}</span>
-                  </div>
-                  <ul class="led-rows">
-                    {w.report.entries.map((entry) => (
-                      <li class="led-row" data-report-entry>
-                        <span class="led-key">{entry}</span>
-                        <span class="led-check" aria-hidden="true">
-                          <svg viewBox="0 0 12 10"><path d="M1 5.2 4.4 8.6 11 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p class="led-flow">{w.report.flow}</p>
-                </aside>
+                <div class="rep-visual" aria-hidden="true">
+                  <canvas class="globe-canvas" data-globe></canvas>
+                </div>
               </div>
             </div>
           ) : (
@@ -122,25 +99,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
               data-field={w.visual}
               aria-hidden="true"
               data-text={w.body}
-              data-seal={w.seal}
-              data-open={w.open}
             ></canvas>
           )}
-
-          <div class="case-chrome">
-            {w.visual === "protocol" ? (
-              <button class="case-btn rep-run" type="button" data-report-replay data-cursor="link">
-                <span class="rep-play" aria-hidden="true"></span>
-                <span class="case-btntext">{w.report?.runLabel}</span>
-              </button>
-            ) : (
-              <button class="case-btn" type="button" aria-pressed="true" data-cursor="link">
-                <span class="case-ico" aria-hidden="true"><i></i><i></i></span>
-                <span class="case-btntext">{w.seal}</span>
-              </button>
-            )}
-            <span class="case-mark">{w.no}</span>
-          </div>
 
           <div class="case-foot">
             <p class="cf-name">{w.name}</p>
@@ -227,30 +187,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
   document.querySelectorAll<HTMLElement>(".case").forEach((card) => {
     const reportEl = card.querySelector<HTMLElement>("[data-report]");
     if (reportEl) {
-      const report = initProtocolReport(reportEl);
-      const replay = card.querySelector<HTMLButtonElement>("[data-report-replay]");
-      if (report && replay) replay.addEventListener("click", () => report.replay());
+      initProtocolReport(reportEl);
       return;
     }
 
     const canvas = card.querySelector<HTMLCanvasElement>("canvas[data-field]");
     if (!canvas) return;
-    const field = initVaultField(canvas, canvas.dataset.text ?? "");
-    const toggle = card.querySelector<HTMLButtonElement>(".case-btn");
-    const toggleText = card.querySelector<HTMLElement>(".case-btntext");
-    if (!field || !toggle) return;
-
-    const seal = canvas.dataset.seal ?? "Seal";
-    const open = canvas.dataset.open ?? "Open";
-    const apply = () => {
-      toggle.setAttribute("aria-pressed", String(field.open));
-      if (toggleText) toggleText.textContent = field.open ? seal : open;
-    };
-    apply();
-    toggle.addEventListener("click", () => {
-      field.toggle();
-      apply();
-    });
+    initVaultField(canvas, canvas.dataset.text ?? "");
   });
 </script>
 
@@ -366,16 +309,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
   .work-top { margin-bottom: 9vh; }
   .work-item + .work-item { margin-top: 14vh; padding-top: 12vh; border-top: 1px solid var(--line); }
   .work-head { margin-bottom: 7vh; }
-  .wstatus {
-    font-style: normal; display: inline-flex; align-items: center; gap: 8px;
-    letter-spacing: 0.18em; color: var(--fg-dim);
-  }
-  .wstatus::before {
-    content: ""; width: 5px; height: 5px; border-radius: 50%;
-    background: var(--fg-faint);
-  }
-  .wstatus.is-live::before { background: var(--accent); }
-  .wstatus.is-wip::before { background: var(--accent-2); }
   .wname { font-family: var(--display); font-weight: 500; font-stretch: 112%; font-size: clamp(64px, 17vw, 300px); line-height: 0.82; letter-spacing: -0.05em; }
   .wname.is-long { font-size: clamp(40px, 8.4vw, 150px); line-height: 0.94; letter-spacing: -0.042em; max-width: 15ch; text-wrap: balance; }
   .case {
@@ -396,31 +329,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
   .case-hit { position: absolute; inset: 0; z-index: 2; }
 
-  .case-chrome {
-    position: absolute; inset: 0; z-index: 3;
-    display: flex; align-items: flex-start; justify-content: space-between;
-    padding: 22px 26px; pointer-events: none;
-  }
-  .case-btn {
-    pointer-events: auto;
-    display: inline-flex; align-items: center; gap: 11px;
-    padding: 12px 19px; border-radius: 999px;
-    border: 1px solid rgb(255 255 255 / 0.18);
-    background: rgb(6 6 7 / 0.5);
-    backdrop-filter: blur(10px);
-    color: var(--fg);
-    font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
-    transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
-  }
-  .case-btn:hover { background: var(--fg); color: var(--void); border-color: var(--fg); }
-  .case-ico { display: inline-flex; gap: 3.5px; align-items: center; }
-  .case-ico i { display: block; width: 2px; height: 11px; background: currentColor; transition: transform 0.3s var(--ease); }
-  .case-btn[aria-pressed="false"] .case-ico i:nth-child(2) { transform: scaleY(0.5); }
-  .case-mark {
-    font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
-    color: rgb(244 244 242 / 0.45);
-  }
-
   .case-foot {
     position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
     padding: 30px 26px 26px; pointer-events: none;
@@ -439,30 +347,25 @@ const pad = (n: number) => String(n).padStart(2, "0");
   .report {
     position: absolute; inset: 0; z-index: 1;
     display: flex; flex-direction: column;
-    padding: 88px clamp(26px, 4vw, 58px) 128px;
+    padding: 56px clamp(26px, 4vw, 58px) 128px;
   }
-  .rep-head {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap;
-    padding-bottom: 16px; border-bottom: 1px solid var(--line);
-    font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--fg-dim);
-  }
-  .rep-kicker { color: var(--accent); }
-  .rep-meta { color: var(--fg-faint); }
   .rep-body {
     flex: 1; min-height: 0;
-    display: grid; grid-template-columns: minmax(0, 1fr) auto;
-    gap: clamp(28px, 5vw, 80px); align-items: center;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 80px); align-items: stretch;
     padding-top: clamp(14px, 2.4vh, 26px);
   }
-  .rep-rows { min-width: 0; }
+  .rep-rows { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+
+  /* Work 002 — an ASCII earth, lit north to south by the report rows */
+  .rep-visual { position: relative; width: clamp(280px, 29vw, 440px); min-height: 0; }
+  .globe-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .rep-row {
     position: relative;
     display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: baseline;
     padding: clamp(8px, 1.25vh, 12px) 0;
     border-bottom: 1px solid var(--line);
   }
-  .rep-row:first-child { border-top: 1px solid var(--line); }
   .rep-n {
     font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
     color: var(--fg-faint); transition: color 0.5s var(--ease);
@@ -479,42 +382,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
     display: block; height: 100%; background: var(--accent);
     transform-origin: 0 50%; transform: scaleX(var(--fill, 0));
   }
-  .ledger { width: clamp(210px, 19vw, 260px); font-family: var(--mono); }
-  .led-head {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-    padding-bottom: 10px; border-bottom: 1px solid var(--line);
-    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-  }
-  .led-title { color: var(--fg-dim); }
-  .led-tool { color: var(--accent); }
-  .led-rows { border-bottom: 1px solid var(--line); }
-  .led-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    padding: 7px 0; border-bottom: 1px solid rgb(27 27 32 / 0.55);
-    color: var(--fg-faint);
-    transition: color 0.5s var(--ease);
-  }
-  .led-row:last-child { border-bottom: 0; }
-  .led-row.is-on { color: var(--fg); }
-  .led-key { font-size: 11.5px; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .led-check { flex: none; width: 12px; height: 10px; color: var(--accent); }
-  .led-check svg { display: block; width: 100%; height: 100%; }
-  .led-check path {
-    stroke-dasharray: 18; stroke-dashoffset: 18;
-    transition: stroke-dashoffset 0.5s var(--ease);
-  }
-  .led-row.is-on .led-check path { stroke-dashoffset: 0; }
-  .led-flow {
-    margin-top: 12px; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--fg-dim);
-  }
-  .rep-play {
-    display: inline-block; width: 0; height: 0;
-    border-left: 8px solid currentColor;
-    border-top: 5px solid transparent;
-    border-bottom: 5px solid transparent;
-  }
-
   .work-foot { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 60px; align-items: start; }
   .wbody { font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; color: var(--fg-dim); max-width: 54ch; }
   .acts { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -555,8 +422,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
     .beat-in { margin-right: 0; margin-left: 0; }
     .work-foot { grid-template-columns: 1fr; gap: 30px; }
     .connect-grid { grid-template-columns: 1fr; gap: 40px; }
-    .report { padding: 78px 22px 118px; }
+    .report { padding: 54px 22px 118px; }
     .rep-body { grid-template-columns: 1fr; }
-    .ledger { display: none; }
+    .rep-visual { display: none; }
   }
 </style>

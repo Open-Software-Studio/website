@@ -72,8 +72,8 @@ src/
   revealed element is shown.
 - The hero, Work 001 canvas and Work 002 report pause themselves when scrolled
   out of view.
-- Work 001's case toggles between sealed ciphertext and readable copy; Work 002's
-  case is an auto-looping report with a **Run report** button in its chrome.
+- Work 001's case is a ciphertext field that resolves into readable copy; Work 002's
+  case is an auto-looping report. Neither has a control in the card chrome.
 
 ## Content and licensing
 

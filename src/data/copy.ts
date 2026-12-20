@@ -3,28 +3,15 @@ export type Lang = "en" | "tr";
 export const LANGS: Lang[] = ["en"];
 
 export type ReportCopy = {
-  kicker: string;
-  meta: string;
-  ledgerTitle: string;
-  ledgerTool: string;
-  flow: string;
-  runLabel: string;
   rows: { n: string; label: string }[];
-  entries: string[];
 };
 
 export type Work = {
-  no: string;
   name: string;
-  status: string;
-  tone: "live" | "wip";
   tag: string;
   body: string;
   /** which visual engine draws the case */
   visual: "vault" | "protocol";
-  /** labels for the case toggle on the vault canvas: open / closed */
-  seal?: string;
-  open?: string;
   /** makes the whole case card a link when set */
   caseHref?: string;
   caseCursor?: string;
@@ -49,7 +36,6 @@ export type Copy = {
   standardTitle: string;
   standardLead: string;
   standard: string[];
-  workLead: string;
   works: Work[];
   close: string;
   navManifesto: string;
@@ -114,18 +100,12 @@ export const copy: Record<Lang, Copy> = {
       "No venture capital. No acquisition as an exit.",
       "Claims come with evidence — a source, a record or a measurement — or we do not make them.",
     ],
-    workLead: "One is out. One is being built in the open.",
     works: [
       {
-        no: "Work 001",
         name: "myne",
-        status: "Source available",
-        tone: "live",
         tag: "Encrypted markdown notes. The first work in the studio.",
         body: "An open-source notes app where your files stay plain markdown after decryption, where backlinks and graph are first-class, where signup takes no email, and where sync is a server you run yourself.",
         visual: "vault",
-        seal: "Seal",
-        open: "Open",
         caseHref: "https://myne.md",
         caseCursor: "Open myne.md",
         ctaPrimary: "Build from source",
@@ -134,22 +114,13 @@ export const copy: Record<Lang, Copy> = {
         ctaSecondaryHref: "https://myne.md",
       },
       {
-        no: "Work 002",
         name: "Open Training Protocol",
-        status: "In progress",
-        tone: "wip",
         tag: "An open standard for training transparency. v0.1 draft.",
         body: "OTP records what a training run took — data sources and licences, human labour, compute and environmental cost, evaluations, release, governance — as machine-readable manifests, and turns them into an auditable transparency report. An open specification, a reference pipeline, and a small reference model trained through it end to end.",
         visual: "protocol",
         ctaPrimary: "Follow the work",
         ctaPrimaryHref: "https://github.com/Open-Software-Studio",
         report: {
-          kicker: "Transparency report",
-          meta: "OTP v0.1 · Draft",
-          ledgerTitle: "Evidence ledger",
-          ledgerTool: "ttp validate",
-          flow: "manifests → evidence → report",
-          runLabel: "Run report",
           rows: [
             { n: "01", label: "Data sources & licences" },
             { n: "02", label: "Human labour" },
@@ -158,17 +129,6 @@ export const copy: Record<Lang, Copy> = {
             { n: "05", label: "Release & policy" },
             { n: "06", label: "Governance" },
             { n: "07", label: "Annexes & mappings" },
-          ],
-          entries: [
-            "data.sources",
-            "data.licences",
-            "labour.hours",
-            "compute.gpu_hours",
-            "energy.kwh",
-            "carbon.kgco2e",
-            "eval.benchmarks",
-            "release.channels",
-            "governance.oversight",
           ],
         },
       },
@@ -237,18 +197,12 @@ export const copy: Record<Lang, Copy> = {
       "Risk sermayesi yok. Çıkış olarak satın alınma yok.",
       "İddialar kanıtla gelir — bir kaynak, bir kayıt ya da bir ölçüm — yoksa o iddiayı kurmayız.",
     ],
-    workLead: "Biri yayında. Biri açıkta geliştiriliyor.",
     works: [
       {
-        no: "İş 001",
         name: "myne",
-        status: "Kaynak açık",
-        tone: "live",
         tag: "Şifreli markdown notlar. Stüdyonun ilk işi.",
         body: "Çözüldükten sonra dosyalarınızın düz markdown olarak kaldığı, geri bağlantıların ve grafiğin birinci sınıf olduğu, kaydın e-posta istemediği ve eşitlemenin kendi çalıştırdığınız bir sunucu olduğu açık kaynak not uygulaması.",
         visual: "vault",
-        seal: "Mühürle",
-        open: "Aç",
         caseHref: "https://myne.md",
         caseCursor: "myne.md'yi aç",
         ctaPrimary: "Kaynaktan derle",
@@ -257,22 +211,13 @@ export const copy: Record<Lang, Copy> = {
         ctaSecondaryHref: "https://myne.md",
       },
       {
-        no: "İş 002",
         name: "Open Training Protocol",
-        status: "Yapım aşamasında",
-        tone: "wip",
         tag: "Eğitim şeffaflığı için açık bir standart. Taslak v0.1.",
         body: "OTP, bir eğitim çalışmasının neye mal olduğunu — veri kaynakları ve lisansları, insan emeği, hesaplama ve çevresel maliyet, değerlendirmeler, yayın ve yönetişim — makine okunur manifestler olarak kaydeder ve bunları denetlenebilir bir şeffaflık raporuna dönüştürür. Açık bir şartname, bir referans boru hattı ve bununla uçtan uca eğitilmiş küçük bir referans model.",
         visual: "protocol",
         ctaPrimary: "İşi takip et",
         ctaPrimaryHref: "https://github.com/Open-Software-Studio",
         report: {
-          kicker: "Şeffaflık raporu",
-          meta: "OTP v0.1 · Taslak",
-          ledgerTitle: "Kanıt kütüğü",
-          ledgerTool: "ttp validate",
-          flow: "manifest → kanıt → rapor",
-          runLabel: "Raporu çalıştır",
           rows: [
             { n: "01", label: "Veri kaynakları ve lisanslar" },
             { n: "02", label: "İnsan emeği" },
@@ -281,17 +226,6 @@ export const copy: Record<Lang, Copy> = {
             { n: "05", label: "Yayın ve politika" },
             { n: "06", label: "Yönetişim" },
             { n: "07", label: "Ekler ve eşlemeler" },
-          ],
-          entries: [
-            "data.sources",
-            "data.licences",
-            "labour.hours",
-            "compute.gpu_hours",
-            "energy.kwh",
-            "carbon.kgco2e",
-            "eval.benchmarks",
-            "release.channels",
-            "governance.oversight",
           ],
         },
       },

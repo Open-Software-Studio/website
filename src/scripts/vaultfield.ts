@@ -86,7 +86,6 @@ export function initVaultField(canvas: HTMLCanvasElement, text: string) {
   });
 
   let t = 0;
-  let open = true;
   let paused = reduced;
 
   let visible = true;
@@ -108,7 +107,7 @@ export function initVaultField(canvas: HTMLCanvasElement, text: string) {
     ctx!.font = `400 ${FS}px "JetBrains Mono Variable", ui-monospace, monospace`;
     ctx!.textBaseline = "middle";
 
-    const reveal = open ? markReveal(t / 60) : 0;
+    const reveal = markReveal(t / 60);
     const bandY = ((t * SPEED) % (h + BAND * 2)) - BAND;
 
     /* ---- pass 1: the field. Identical with or without the mark. ---------- */
@@ -124,7 +123,7 @@ export function initVaultField(canvas: HTMLCanvasElement, text: string) {
         if (target === " ") continue;
         const x = c * CW;
 
-        const resolved = open && bandEase > 0.25 + jitters[i] * 0.55;
+        const resolved = bandEase > 0.25 + jitters[i] * 0.55;
         if (resolved) {
           ctx!.fillStyle = `rgba(246,246,244,${0.42 + bandEase * 0.58})`;
           ctx!.fillText(target, x, y);
@@ -138,14 +137,12 @@ export function initVaultField(canvas: HTMLCanvasElement, text: string) {
     }
 
     /* ---- the band's own light ------------------------------------------- */
-    if (open) {
-      const g = ctx!.createLinearGradient(0, bandY - BAND, 0, bandY + BAND);
-      g.addColorStop(0, "rgba(124,156,255,0)");
-      g.addColorStop(0.5, "rgba(124,156,255,0.07)");
-      g.addColorStop(1, "rgba(124,156,255,0)");
-      ctx!.fillStyle = g;
-      ctx!.fillRect(0, bandY - BAND, w, BAND * 2);
-    }
+    const g = ctx!.createLinearGradient(0, bandY - BAND, 0, bandY + BAND);
+    g.addColorStop(0, "rgba(124,156,255,0)");
+    g.addColorStop(0.5, "rgba(124,156,255,0.07)");
+    g.addColorStop(1, "rgba(124,156,255,0)");
+    ctx!.fillStyle = g;
+    ctx!.fillRect(0, bandY - BAND, w, BAND * 2);
 
     /* ---- pass 2: the mark, on top. The field is not touched. ------------- */
     if (reveal > 0.005) {
@@ -205,14 +202,4 @@ export function initVaultField(canvas: HTMLCanvasElement, text: string) {
     draw();
   }
   requestAnimationFrame(frame);
-
-  return {
-    toggle() {
-      open = !open;
-      if (!open) { paused = true; draw(); }
-      else { paused = reduced; }
-      return open;
-    },
-    get open() { return open; },
-  };
 }
